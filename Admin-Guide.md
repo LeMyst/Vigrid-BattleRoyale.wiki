@@ -53,6 +53,8 @@ Notes:
 - **Spawn airdrop** needs DayZ Expansion's missions module; without it the button does nothing. It is also refused while you have no body (for example while spectating).
 - **Removing a player after the match started** records their finishing place; adding them back does not undo that.
 - **Next state** in the lobby is a quick way to test alone: it moves on even when the start conditions are not met. With a single player, the match ends as soon as it starts.
+- **Next state** is refused during the win screen and the restart, which it would otherwise break (the winner would go unrecorded, or the server would never restart).
+- **Add back**, **unstuck** and **teleport to the live circle** refuse a dead or spectating player, and the panel greys those buttons out for them.
 
 ### A moderator role
 
