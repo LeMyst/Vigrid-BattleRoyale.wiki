@@ -11,7 +11,7 @@ Nothing can start before **the lobby has been open for `min_waiting_time` second
 | Path | Fires when |
 |---|---|
 | **Ready-up vote** (`use_ready_up` = 1) | At least `minimum_players` players have finished loading, there are **at least two groups**, and `ready_up_percent` of **all** connected players have pressed **F1**. While the lobby is not full, `min_waiting_time_not_full` must also have passed since the first player joined |
-| **Autostart** (`autostart_enabled`, *and* `use_ready_up` = 1) | At least 2 players are ready, and the ready count ≥ `maxPlayers − maxPlayers × (seconds since the first player joined) / autostart_delay`. A full lobby where everyone is ready starts at once, and the requirement falls to zero after `autostart_delay`. **This path checks neither `minimum_players` nor the group count.** It is the safety valve that guarantees a match eventually runs |
+| **Autostart** (`autostart_enabled`, *and* `use_ready_up` = 1) | At least 2 players are ready, and the ready count ≥ `maxPlayers − maxPlayers × (seconds since the first player joined) / autostart_delay`. A full lobby where everyone is ready starts at once, and the requirement falls to zero after `autostart_delay`. There must be **at least two groups**, but **`minimum_players` is not checked**: this path is the safety valve that guarantees a match eventually runs, however few players come |
 | **No vote** (`use_ready_up` ≠ 1) | At least `minimum_players` players have finished loading, there are at least two groups, and the lobby is full or `min_waiting_time_not_full` has passed. Autostart is ignored in this mode |
 
 Once a path fires, the start waits up to 30 s for players who are still on a loading screen, then goes ahead anyway.
@@ -81,5 +81,4 @@ Players who do not pick get an automatic spawn.
 - **Autostart does nothing with `use_ready_up` = 0.** Autostart is evaluated inside the vote check.
 - **Autostart counts *ready* players**, not connected ones. Nobody pressing F1 means no autostart.
 - **`maxPlayers` = 0 in `serverDZ.cfg`** makes the lobby consider itself always full.
-- **A solo player alone in the lobby never starts a match.** Every path needs at least two players, and the vote needs two groups. Testing needs two players who are not in the same party.
-- **Autostart can start a match with a single group.** If the only two ready players are in one party, the match ends as soon as it starts. Forced team sizes (`min_party_size`) never merge the lobby below two teams.
+- **A lobby with a single group never starts a match**, through any path, the manual start included. A lone party would win on the first tick. Testing needs two players who are not in the same party. Forced team sizes (`min_party_size`) never merge the lobby below two teams.

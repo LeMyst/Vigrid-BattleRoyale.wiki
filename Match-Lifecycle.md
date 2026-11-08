@@ -26,7 +26,7 @@ The full rules are in [Lobby settings](Lobby-Settings#starting-the-match). In sh
 
 - **Nothing starts before `min_waiting_time`** (300 s) after the lobby opened.
 - **The ready-up vote** (default): the match starts once at least `minimum_players` (10) have loaded, there are at least two groups, and `ready_up_percent` (80 %) of the players have pressed **F1**.
-- **Autostart** (default, part of the vote system): the number of ready players needed starts at `maxPlayers` and falls to zero over `autostart_delay` (750 s) after the first player joined. A full, ready lobby starts at once and a thin one eventually; autostart only needs two ready players.
+- **Autostart** (default, part of the vote system): the number of ready players needed starts at `maxPlayers` and falls to zero over `autostart_delay` (750 s) after the first player joined. A full, ready lobby starts at once and a thin one eventually; autostart needs two ready players and two groups, but not `minimum_players`.
 - **Without the vote** (`use_ready_up` 0): the match starts as soon as `minimum_players` have loaded and there are two groups.
 - **Brakes:** `min_waiting_time_not_full` makes a lobby that is not full wait longer; `manual_start` hands the start to an admin ([Admin guide](Admin-Guide)).
 
