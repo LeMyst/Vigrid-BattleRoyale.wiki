@@ -4,7 +4,7 @@ A complete battle-royale game mode for DayZ: a lobby with ready-up, a shrinking 
 
 Originally by Kegan, maintained by Myst. Source: [LeMyst/Vigrid-BattleRoyale](https://github.com/LeMyst/Vigrid-BattleRoyale).
 
-> **Which version does this wiki describe?** The `main` branch of the repository, as of commit `2bfe257` (2026-11-08). The Workshop builds are published from it but can lag behind:
+> **Which version does this wiki describe?** The `main` branch of the repository, as of commit `7b22fab` (2026-11-08). The Workshop builds are published from it but can lag behind:
 >
 > | Workshop item | ID | Last updated |
 > |---|---|---|

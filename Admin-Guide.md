@@ -10,7 +10,7 @@ Who counts as an admin, how to get the Battle Royale panel in Community Online T
 | Grants | Every Battle Royale panel action, admin spectate, exemption from the late-join kick and the lobby leash, joining mid-match | **Seeing** the panel in COT, and the panel actions its permissions cover |
 | Can a mission change it? | **No**, it is locked against mission overrides | No |
 
-**For yourself and trusted co-owners, use both:** put your SteamID64 in `admins_steamid64`, and give your COT account the `admin` role. The mod's list alone does not make the panel appear, and COT alone does not cover every action (see below).
+**For yourself and trusted co-owners, use both:** put your SteamID64 in `admins_steamid64`, and give your COT account the `admin` role. The mod's list alone does not make the panel appear, and COT alone does not give admin spectate or the late-join exemption. **For moderators, COT alone is enough:** a role can grant any subset of the panel's actions ([below](#a-moderator-role)).
 
 ### Adding yourself to `admins_steamid64`
 
@@ -49,12 +49,24 @@ Open COT and choose the Battle Royale module. It shows the current match state, 
 
 Any action is also allowed for anyone in `admins_steamid64`, whatever their COT permissions.
 
-⚠️ **Only the first three permissions are registered with COT.** `Player.Manage`, `Announce` and `Zone.Control` do not appear in COT's permission editor, and COT ignores role-file lines for permissions that were never registered. **In practice the player, announce and zone actions belong to the people in `admins_steamid64`.** A moderator with only COT permissions can watch the match and use the match and lobby controls.
-
 Notes:
 - **Spawn airdrop** needs DayZ Expansion's missions module; without it the button does nothing. It is also refused while you have no body (for example while spectating).
 - **Removing a player after the match started** records their finishing place; adding them back does not undo that.
 - **Next state** in the lobby is a quick way to test alone: it moves on even when the start conditions are not met. With a single player, the match ends as soon as it starts.
+
+### A moderator role
+
+Every role is a `.txt` file in `profiles\PermissionsFramework\Roles\`, and COT loads all of them. To let moderators watch the match, manage players and post announcements, but not skip rounds, start the match or move the zone, create `moderator.txt` with the server stopped:
+
+```
+BattleRoyale.StateMachine.View 2
+BattleRoyale.Player.Manage 2
+BattleRoyale.Announce 2
+```
+
+Then add `"moderator"` to each moderator's `Roles` list, as above. Permissions a role does not mention are inherited (`0`), so they stay off. On the next boot COT rewrites the file with every Battle Royale permission listed. The panel's roster needs `Player.Manage`.
+
+ℹ️ Builds before `main` commit `7b22fab` (2026-11-08) registered only View, Match.Control and Lobby.Control with COT, and silently ignored role lines for the other three. On those builds the player, announce and zone actions are effectively limited to `admins_steamid64`.
 
 ### Discord / webhooks
 
