@@ -25,8 +25,8 @@ All of these can be rebound in Options → Controls.
 |---|---|
 | **F1** | Ready up (lobby) |
 | **F2** | Unstuck |
-| **F4** | Leaderboard: all-time solo and group tables, and the last match |
-| **P** | Party menu: invite, accept, leave. You are frozen while it is open; Esc closes it |
+| **F4** | Leaderboard: all-time solo and group tables, and the last match. You are frozen while it is open; F4 again or Esc closes it |
+| **P** | Party menu: invite, accept, leave. You are frozen while it is open; P again or Esc closes it |
 | **T** | Place a ping where you are looking (party members see it) |
 | **Y** | Clear your pings |
 | **M** | Full-screen map. You can keep moving while it is open |
@@ -41,6 +41,8 @@ Admins also have **F3**, **F5**, **←/→** and **F6** for admin spectate ([Adm
 ## Voice
 
 In the lobby voice is open to everyone nearby. On many servers, from the countdown until the match starts, you only hear your own party, so teams can plan their drop in private. A list on screen shows who is speaking near you.
+
+Push-to-talk keeps working while the spawn-selection map, the party menu or the leaderboard is open.
 
 ## Parties
 
