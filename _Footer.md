@@ -1,0 +1,1 @@
+[Source code](https://github.com/LeMyst/Vigrid-BattleRoyale) · [Issues](https://github.com/LeMyst/Vigrid-BattleRoyale/issues) · [Discord](https://discord.gg/egJWhJAf8b) · Licensed under [DSPL-SA](https://github.com/LeMyst/Vigrid-BattleRoyale/blob/main/LICENSE): no commercial servers (no paid access or paid priority queue), no obfuscated or encrypted repacks.

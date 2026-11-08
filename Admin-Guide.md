@@ -1,0 +1,85 @@
+# Admin guide
+
+Who counts as an admin, how to get the Battle Royale panel in Community Online Tools (COT), what each control does, and admin spectate.
+
+## Two kinds of admin rights
+
+| | `admins_steamid64` (the mod's list) | COT roles and permissions |
+|---|---|---|
+| Where | `profiles\Vigrid-BattleRoyale\general_settings.json` | `profiles\PermissionsFramework\` |
+| Grants | Every Battle Royale panel action, admin spectate, exemption from the late-join kick and the lobby leash, joining mid-match | **Seeing** the panel in COT, and the panel actions its permissions cover |
+| Can a mission change it? | **No**, it is locked against mission overrides | No |
+
+**For yourself and trusted co-owners, use both:** put your SteamID64 in `admins_steamid64`, and give your COT account the `admin` role. The mod's list alone does not make the panel appear, and COT alone does not cover every action (see below).
+
+### Adding yourself to `admins_steamid64`
+
+```json
+{
+  "admins_steamid64": ["76561198000000001", "76561198000000002"]
+}
+```
+
+Edit the profile's `general_settings.json` itself (a mission copy of this key is ignored), then restart. Find a SteamID64 on your Steam profile URL, or in the server's `.ADM` log.
+
+### Getting the panel in COT
+
+COT keeps a file per player in `profiles\PermissionsFramework\Players\<id>.json`, created when they first join. Add `"admin"` to its `Roles` list, with the server stopped:
+
+```json
+{
+  "Roles": ["everyone", "admin"]
+}
+```
+
+COT's `admin` role picks up the Battle Royale permissions automatically; the `everyone` role does not. Permission values in COT's files are `0` = inherit, `1` = deny, `2` = allow.
+
+## The Battle Royale panel
+
+Open COT and choose the Battle Royale module. It shows the current match state, the lobby status (players, ready count, waits), a scoreboard, the zone table and a player roster. Every button is re-checked on the server: a refused action is logged as `Rejected unauthorized … (needs <permission> or admins_steamid64)`.
+
+| Group | Actions | Needs |
+|---|---|---|
+| **View** | See the panel, the status and the zone table | `BattleRoyale.StateMachine.View` |
+| **Match** | Next state (skip ahead), pause, resume, spawn an airdrop | `BattleRoyale.Match.Control` |
+| **Lobby** | Hold the lobby (no automatic start) / release it; **Start Match Now** (skips every start check except the two-group minimum) | `BattleRoyale.Lobby.Control` |
+| **Player** | The player roster; force one or every player ready; remove a player from the match without disconnecting them (also exempts them from the late-join kick) and add them back; unstuck (ignores the cooldown); teleport to the live circle; cancel a pending late-join kick | `BattleRoyale.Player.Manage` |
+| **Announce** | A message to everyone or to one player: up to 200 characters, shown for 3–30 s (10 s by default) | `BattleRoyale.Announce` |
+| **Zone** | Lock the next circle now; run a 25-run zone self-test on the live server | `BattleRoyale.Zone.Control` |
+
+Any action is also allowed for anyone in `admins_steamid64`, whatever their COT permissions.
+
+⚠️ **Only the first three permissions are registered with COT.** `Player.Manage`, `Announce` and `Zone.Control` do not appear in COT's permission editor, and COT ignores role-file lines for permissions that were never registered. **In practice the player, announce and zone actions belong to the people in `admins_steamid64`.** A moderator with only COT permissions can watch the match and use the match and lobby controls.
+
+Notes:
+- **Spawn airdrop** needs DayZ Expansion's missions module; without it the button does nothing. It is also refused while you have no body (for example while spectating).
+- **Removing a player after the match started** records their finishing place; adding them back does not undo that.
+- **Next state** in the lobby is a quick way to test alone: it moves on even when the start conditions are not met. With a single player, the match ends as soon as it starts.
+
+### Discord / webhooks
+
+Each action group posts to its own COT webhook type: **Match** (zone actions included), **Lobby**, **Player** and **Announce**. Subscribe a channel to them in COT's webhook settings (`profiles\CommunityOnlineTools\Webhooks.json`).
+
+## Admin spectate
+
+A free camera with target cycling and a name/health overlay, for moderating a match.
+
+| Key | Action |
+|---|---|
+| **F3** | Enter or leave admin spectate. On the death screen: respawn as a non-participant (also the **ADMIN MODE** button) |
+| **F5** | Switch between following a player and the free camera |
+| **← / →** | Previous / next living player |
+| **F6** | Skeleton overlay (drawn with COT, so COT must be loaded) |
+
+Rules:
+- Only for players in **`admins_steamid64`**, and only while `admin_spectate_enabled` is on ([General settings](General-Settings)). COT permissions play no part.
+- **Only a non-participant can spectate.** An admin who is competing is refused, because a competitor with a free camera is a cheat. An admin who died can respawn as a non-participant with F3; their placement and corpse stay as they were.
+- An admin who **joins during a match** is placed at the live circle as a non-participant, ready to spectate. With the [native hooks](Native-Hooks), use `adminbypass` rather than `serverlock` so admins can still get in once the server is locked.
+- Admins in admin spectate never count towards the "N watching you" counter shown to players.
+- Without the `spectatorbubble` [native hook](Native-Hooks), you only see players within about 1 km of your parked body.
+
+## Useful habits
+
+- **Hold the lobby** for an event: set `manual_start` to `1` in [Lobby settings](Lobby-Settings), or press Hold in the panel, then **Start Match Now** when everyone is in.
+- **Warn before a restart**: an announcement to everyone.
+- **Read the log** when something looks off: `BRLogLevel = 2;` in `serverDZ.cfg` makes the mod explain its decisions ([Logs & troubleshooting](Logs-and-Troubleshooting)).
