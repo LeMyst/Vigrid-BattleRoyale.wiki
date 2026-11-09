@@ -20,7 +20,7 @@ The mod's lines look like `14:03:12 [DayZ-BattleRoyale][INFO] …`.
 | Way | Example | Notes |
 |---|---|---|
 | `serverDZ.cfg` | `BRLogLevel = 2;` | `1` warn, `2` info, `3` debug, `4` trace; negative = off |
-| Launch parameter | `-br-info` | `-br-warn`, `-br-info`, `-br-debug`, `-br-trace`, `-br-none`. Overrides `BRLogLevel`. Use only one: when several are given, the most verbose wins, and `-br-none` loses to all of them |
+| Launch parameter | `-br-info` | `-br-warn`, `-br-info`, `-br-debug`, `-br-trace`, `-br-none`. Overrides `BRLogLevel`. Use only one: when several are given, the most verbose wins, but `-br-none` wins over all of them |
 | Per addon | `PartyLogLevel = 2;` or `-party-info` | Same scale for `Party`, `Map`, `KillFeed`, `SafeZone`, `AutoRun` (and `-earplugs-*` on clients). For these, `-<addon>-none` wins over the others |
 
 `BRLogLevel = 2;` (info) is a good everyday setting. Use `3` or `4` while chasing a problem.
@@ -37,7 +37,7 @@ Some lines are always printed, whatever the level: the hook lines (`[NativeLock]
 | **Clients are kicked 10–20 s after joining** | BattlEye: the client was started without it | Start through the DayZ Launcher or `DayZ_BE.exe` |
 | **The match never starts** | Fewer than `minimum_players` (10) have loaded; **only one group** (a single player, or everyone in one party); `min_waiting_time` (300 s) has not passed since the lobby opened; nobody pressed F1; `manual_start` is on | See [Lobby settings](Lobby-Settings#starting-the-match). To test alone, use COT's **Next state**, or the [Quick match](Example-Quick-Match) values with two players |
 | **Everyone spawns in the sea** (or somewhere odd) on a map other than ChernarusPlus | The lobby position is still the ChernarusPlus default | Put a `spawns_settings.json` with your map's `spawn_point` in the mission's `Vigrid-BattleRoyale\` folder ([Spawns settings](Spawns-Settings)) |
-| **A settings file went back to defaults** | It had a JSON syntax error. The server logs the error and rewrites the file | Fix it with a JSON validator, keep a backup. See [Configuration overview](Configuration-Overview#how-the-files-load) |
+| **A settings file is ignored, defaults are used** | It has a JSON syntax error. The server logs `COULD NOT PARSE <file>` and leaves the file as it is (`zone_settings.json` and `pois_settings.json` are still rewritten with defaults). An unreadable `leaderboard.json` / `last_match.json` is copied to `<name>.<seconds>.corrupt` before the store starts empty | Fix it with a JSON validator, keep a backup. See [Configuration overview](Configuration-Overview#how-the-files-load) |
 | **My settings change did nothing** | Files are read once per process; or a mission file overrides the key; or you edited a mission copy of `server_settings.json` / `leaderboard_settings.json`, which are never read from the mission; or the value was clamped (look for a warning in the log) | Restart; check the mission's `Vigrid-BattleRoyale\` folder |
 | **A mission's admin list is ignored** | By design: `admins_steamid64` cannot be set from a mission | Edit the profile's `general_settings.json` |
 | **The COT Battle Royale panel is missing** | Your COT account lacks `BattleRoyale.StateMachine.View`; being in `admins_steamid64` is not enough | Give yourself the `admin` role ([Admin guide](Admin-Guide#getting-the-panel-in-cot)) |

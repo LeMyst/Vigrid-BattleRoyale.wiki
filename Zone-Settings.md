@@ -50,7 +50,7 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 | `version` | int | `7` | Do not edit |
 | `num_zones` | int | `6` | Number of circles. Clamped at boot: to the shortest of the three arrays, to the part of `static_sizes` that strictly increases, to circles that fit the map, and to at least 1. The log says when it clamps; your file keeps its value |
 | `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase |
-| `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one |
+| `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one; the opening round never does |
 | `min_players` | list of ints | see table | Players needed to **open** on this circle (with `use_dynamic_zones`). Ignored when `derive_zone_ladder` is on |
 | `use_dynamic_zones` | bool | `1` | Pick the opening circle from the player count (above). Off: always open on zone 1 |
 | `min_zone_num` | int | `4` | Minimum number of circles always played |
@@ -76,7 +76,7 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 | `end_avoid_city` | list of strings | `Camp_Shkolnik`, `Ruin_Voron`, `Settlement_Skalisty` | Map location **names** never used as a seed. ChernarusPlus names; harmless on other maps |
 | `restrict_final_zone` | bool | `0` | Keep the final circle inside `final_zone_polygon` |
 | `final_zone_polygon` | list of strings | `[]` | Polygon corners as `"x y z"` strings, e.g. `"7500 0 7500"` |
-| `restrict_first_zone`, `first_zone_polygon` | | `0`, `[]` | **Deprecated**, only read to migrate old files. They always restricted the *final* circle |
+| `restrict_first_zone`, `first_zone_polygon` | | `0`, `[]` | **Deprecated**, only read to migrate old files: a profile file before version 2, or a mission file at version 1 or with no `version`. From version 2 on they are ignored with a warning. They always restricted the *final* circle |
 | `zone_min_land_fraction` | float 0–1 | `0.6` | Share of a candidate circle that must be dry land |
 | `avoid_surface_types` | list of strings | `nam_seaice`, `nam_lakeice_ext` | Ground surfaces a circle centre (and an airdrop) may not sit on, in addition to water. The defaults are Namalsk's sea and lake ice |
 | `allow_zone_size_flex` | bool | `1` | Let a squeezed circle grow slightly for one match rather than take a much worse position. Bounded: 25 % of its span, 400 m |

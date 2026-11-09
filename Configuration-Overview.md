@@ -39,7 +39,7 @@ At every boot, for each file in `Vigrid-BattleRoyale\`:
 Things that follow from this:
 
 - **Edits need a restart.** Files are read once per process. On a default server, the next match is the next restart.
-- ⚠️ **A syntax error makes the server overwrite your file.** If a profile file is not valid JSON, the error is logged, the file is not loaded, and step 2's write-back replaces it with the values in memory, which are usually the defaults. Keep a copy before editing, and check your JSON with a validator.
+- ⚠️ **A syntax error no longer overwrites your file, except `zone_settings.json` and `pois_settings.json`.** A profile file that is not valid JSON is left untouched: the server logs `COULD NOT PARSE <file>` as a warning and runs that boot on built-in defaults. If it is `leaderboard_settings.json`, the ladder keeps its season instead of being retired. For those two files, the error is logged, the file is not loaded, and step 2's write-back replaces it with the values in memory, which are usually the defaults. Keep a copy before editing, and check your JSON with a validator.
 - **The game writes `true`/`false` as `1`/`0`.** Use the same in your files. Positions are `[x, y, z]` arrays, where `y` (height) is usually `0` and recomputed from the terrain.
 - **Write the JSON without comments.** Explanations of each key are on the reference pages.
 

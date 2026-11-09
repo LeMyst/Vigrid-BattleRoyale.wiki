@@ -11,7 +11,7 @@ Where the lobby is, and where players without a spawn-selection pick land at the
 | Key | Type | Default | Effect |
 |---|---|---|---|
 | `version` | int | `1` | Do not edit |
-| `spawn_point` | `[x, y, z]` | `[14829.2, 0, 14572.3]` | **Centre of the lobby.** Every player spawns here before the match. `y` (height) is computed from the terrain, so `0` is fine. Also where the lobby chickens appear |
+| `spawn_point` | `[x, y, z]` | `[14829.2, 0, 14572.3]` | **Centre of the lobby.** Every player spawns here before the match. `y` (height) is computed from the terrain, so `0` is fine. Also where the lobby chickens appear. A point off the map or in water is reported at boot as a `[Spawns] lobby spawn_point …` warning |
 | `radius` | float (m) | `50` | Lobby leash: a player further than this from `spawn_point` is put back near the centre. Admins are free to roam |
 | `spawn_in_villages` | bool | `1` | Automatic spawns pick a town at random, weighted by size (capital ×5, city ×3, village ×1), and skip `avoid_city_spawn`. If no town qualifies, a random safe point is used |
 | `spawn_in_first_zone` | bool | `1` | Only with `spawn_in_villages`: only consider towns that overlap the first circle. Off: towns anywhere on the map |
