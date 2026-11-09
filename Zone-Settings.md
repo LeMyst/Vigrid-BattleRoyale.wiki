@@ -1,6 +1,6 @@
 # zone_settings.json
 
-`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 7 · **mission override: yes**
+`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 8 · **mission override: yes**
 
 The play area: how many circles, how big, how long each round lasts, how much the outside hurts, where the endgame goes, and the hot-zone markers. It is the setting most worth overriding per map, in `mpmissions\<mission>\Vigrid-BattleRoyale\zone_settings.json`.
 
@@ -47,7 +47,7 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `version` | int | `7` | Do not edit |
+| `version` | int | `8` | Do not edit |
 | `num_zones` | int | `6` | Number of circles. Clamped at boot: to the shortest of the three arrays, to the part of `static_sizes` that strictly increases, to circles that fit the map, and to at least 1. The log says when it clamps; your file keeps its value |
 | `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase |
 | `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one; the opening round never does |
@@ -57,7 +57,6 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 | `shrink_type` | int | `3` | `3` = rounds last `static_timers`. Any other value (`1`, `2`, `4`) makes every round last `round_duration_minutes` from [general settings](General-Settings). **Circle sizes always come from `static_sizes`**, whatever this says |
 | `zone_notification_minutes` | list of ints | `[1, 2]` | Minutes before a lock or a new circle at which players are warned. `[]` = no minute warnings |
 | `zone_notification_seconds` | list of ints | `[30, 10]` | The same, in seconds |
-| `shrink_base`, `shrink_exponent`, `constant_scale` | float | `2.718…`, `3.0`, `0.65` | **Unused.** Kept for compatibility |
 
 ### Damage
 
