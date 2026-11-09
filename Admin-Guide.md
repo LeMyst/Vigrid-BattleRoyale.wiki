@@ -36,12 +36,12 @@ COT's `admin` role picks up the Battle Royale permissions automatically; the `ev
 
 ## The Battle Royale panel
 
-Open COT and choose the Battle Royale module. It shows the current match state, the lobby status (players, ready count, waits), a scoreboard, the zone table and a player roster. Every button is re-checked on the server: a refused action is logged as `Rejected unauthorized … (needs <permission> or admins_steamid64)`.
+Open COT and choose the Battle Royale module. It shows the current match state, the lobby status (players, ready count, waits), a scoreboard, the zone table and a player roster. Every button is re-checked on the server: a refused action is logged as `Rejected unauthorized … (needs <permission> or admins_steamid64)`, at most once per player and action every 30 s, with a count of the ones dropped. The roster is only requested by players allowed to see it.
 
 | Group | Actions | Needs |
 |---|---|---|
 | **View** | See the panel, the status and the zone table | `BattleRoyale.StateMachine.View` |
-| **Match** | Next state (skip ahead), pause, resume, spawn an airdrop | `BattleRoyale.Match.Control` |
+| **Match** | Next state (skip ahead), pause, resume, airdrop in the circle or at you | `BattleRoyale.Match.Control` |
 | **Lobby** | Hold the lobby (no automatic start) / release it; **Start Match Now** (skips every start check except the two-group minimum) | `BattleRoyale.Lobby.Control` |
 | **Player** | The player roster; force one or every player ready; remove a player from the match without disconnecting them (also exempts them from the late-join kick) and add them back; unstuck (ignores the cooldown); teleport to the live circle; cancel a pending late-join kick | `BattleRoyale.Player.Manage` |
 | **Announce** | A message to everyone or to one player: up to 200 characters, shown for 3–30 s (10 s by default) | `BattleRoyale.Announce` |
@@ -50,7 +50,7 @@ Open COT and choose the Battle Royale module. It shows the current match state, 
 Any action is also allowed for anyone in `admins_steamid64`, whatever their COT permissions.
 
 Notes:
-- **Spawn airdrop** needs DayZ Expansion's missions module; without it the button does nothing. It is also refused while you have no body (for example while spectating).
+- **Airdrops** need DayZ Expansion's missions module; without it both buttons do nothing. **Airdrop in Circle** drops inside the live circle, only during a round (not the lobby, warm-up or final round), and everyone is told. **Airdrop at Me** drops on you for staging, is refused while you have no body (for example while spectating), and only you are told.
 - **Removing a player after the match started** records their finishing place; adding them back does not undo that.
 - **Next state** in the lobby is a quick way to test alone: it moves on even when the start conditions are not met. With a single player, the match ends as soon as it starts.
 - **Next state** is refused during the win screen and the restart, which it would otherwise break (the winner would go unrecorded, or the server would never restart).

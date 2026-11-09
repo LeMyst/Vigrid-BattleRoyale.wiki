@@ -49,11 +49,11 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 |---|---|---|---|
 | `version` | int | `8` | Do not edit |
 | `num_zones` | int | `6` | Number of circles. Clamped at boot: to the shortest of the three arrays, to the part of `static_sizes` that strictly increases, to circles that fit the map, and to at least 1. The log says when it clamps; your file keeps its value |
-| `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase |
+| `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase. Index 0 must be above 0; otherwise 35 m (or half of index 1) is used, with a warning |
 | `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one; the opening round never does |
 | `min_players` | list of ints | see table | Players needed to **open** on this circle (with `use_dynamic_zones`). Ignored when `derive_zone_ladder` is on |
 | `use_dynamic_zones` | bool | `1` | Pick the opening circle from the player count (above). Off: always open on zone 1 |
-| `min_zone_num` | int | `4` | Minimum number of circles always played |
+| `min_zone_num` | int | `4` | Minimum number of circles always played. Clamped to at least 1 |
 | `shrink_type` | int | `3` | `3` = rounds last `static_timers`. Any other value (`1`, `2`, `4`) makes every round last `round_duration_minutes` from [general settings](General-Settings). **Circle sizes always come from `static_sizes`**, whatever this says |
 | `zone_notification_minutes` | list of ints | `[1, 2]` | Minutes before a lock or a new circle at which players are warned. `[]` = no minute warnings |
 | `zone_notification_seconds` | list of ints | `[30, 10]` | The same, in seconds |
