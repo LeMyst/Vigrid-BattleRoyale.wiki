@@ -1,8 +1,8 @@
 # zone_settings.json
 
-`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 8 · **mission override: yes**
+`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 9 · **mission override: yes**
 
-The play area: how many circles, how big, how long each round lasts, how much the outside hurts, where the endgame goes, and the hot-zone markers. It is the setting most worth overriding per map, in `mpmissions\<mission>\Vigrid-BattleRoyale\zone_settings.json`.
+The play area: how many circles, how big, how long each round lasts, how much the outside hurts, where the endgame goes, the hot-zone markers, and whether the circles are drawn on the ground. It is the setting most worth overriding per map, in `mpmissions\<mission>\Vigrid-BattleRoyale\zone_settings.json`.
 
 ## How circles and rounds work
 
@@ -47,7 +47,7 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `version` | int | `8` | Do not edit |
+| `version` | int | `9` | Do not edit |
 | `num_zones` | int | `6` | Number of circles. Clamped at boot: to the shortest of the three arrays, to the part of `static_sizes` that strictly increases, to circles that fit the map, and to at least 1. The log says when it clamps; your file keeps its value |
 | `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase. Index 0 must be above 0; otherwise 35 m (or half of index 1) is used, with a warning |
 | `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one; the opening round never does |
@@ -112,6 +112,14 @@ Purely cosmetic: circles drawn on the map, the minimap and the spawn-selection m
 | `hot_zone_centers` | list of strings | `[]` | Centres as `"x y z"` strings (`y` is ignored) |
 | `hot_zone_radii` | list of floats (m) | `[]` | One radius per centre. Entries with a radius ≤ 0, an unreadable centre, or a centre off the map are dropped |
 | `hot_zone_margin_m` | float (m) | `0` | A hot zone is shown only if it reaches within this distance of the opening circle. Shown from spawn selection onward, never in the lobby |
+
+### Circles on the ground
+
+Each client draws the circles on the terrain itself, so nothing extra goes over the network: a blue band for the circle in play and a white band for the next one, the same colours as the map. Only the part within 250 m of the player's camera is drawn, so spectators see it too.
+
+| Key | Type | Default | Effect |
+|---|---|---|---|
+| `show_ground_rings` | bool | `1` | `0` turns the bands off; the map and the HUD still show the circles. Sent to each player when they connect, so a change needs a server restart. Added in version 9: an older file gains it, switched on, at the next boot |
 
 ### Diagnostics
 

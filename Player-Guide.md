@@ -12,7 +12,7 @@ Subscribe to [DayZ-BattleRoyale](https://steamcommunity.com/sharedfiles/filedeta
 2. **Countdown.** Once enough players are ready (or the autostart timer runs out), a countdown starts and the server closes to new players. If the server forces team sizes, you may be placed in a party now.
 3. **Spawn selection** (on most servers). A map opens: click where you want to drop. Party members drop together. Pick nothing and the server picks for you.
 4. **The drop.** You are teleported with a basic kit and frozen for a few seconds. When the countdown ends, go loot.
-5. **The circle.** The map shows the safe circle and the next one. Each round the next circle is announced, then locked; once it is locked, being outside it hurts, more and more as the match goes on. The timer on the HUD turns colour when you are cutting it fine, and an arrow points to safety.
+5. **The circle.** The map shows the safe circle and the next one, and so does the ground near you: a blue band marks the circle in play, a white band the next one (a server can turn the bands off). Each round the next circle is announced, then locked; once it is locked, being outside it hurts, more and more as the match goes on. The timer on the HUD turns colour when you are cutting it fine, and an arrow points to safety.
 6. **Last group standing wins.** A party wins together. Dead players see their placement, and on some servers can spectate a teammate or their killer.
 
 Getting stuck after the drop (inside a rock, under the map)? Press **F2** to get unstuck. It has a cooldown and only works at certain moments.
