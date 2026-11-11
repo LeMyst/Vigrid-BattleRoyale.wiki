@@ -1,6 +1,6 @@
 # zone_settings.json
 
-`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 9 · **mission override: yes**
+`profiles\Vigrid-BattleRoyale\zone_settings.json` · version 10 · **mission override: yes**
 
 The play area: how many circles, how big, how long each round lasts, how much the outside hurts, where the endgame goes, the hot-zone markers, and whether the circles are drawn on the ground. It is the setting most worth overriding per map, in `mpmissions\<mission>\Vigrid-BattleRoyale\zone_settings.json`.
 
@@ -47,7 +47,7 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `version` | int | `9` | Do not edit |
+| `version` | int | `10` | Do not edit |
 | `num_zones` | int | `6` | Number of circles. Clamped at boot: to the shortest of the three arrays, to the part of `static_sizes` that strictly increases, to circles that fit the map, and to at least 1. The log says when it clamps; your file keeps its value |
 | `static_sizes` | list of floats (m) | see table | Circle **radii**, smallest first. Must strictly increase. Index 0 must be above 0; otherwise 35 m (or half of index 1) is used, with a warning |
 | `static_timers` | list of ints (s) | see table | Round lengths, smallest circle first. A round gets up to 120 s extra when its circle lands 600 m or more from the previous one; the opening round never does |
@@ -70,7 +70,8 @@ Before round 1 comes the warm-up, `round_duration_minutes × 30` seconds (150 s 
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `end_in_villages` | bool | `1` | The final circle is seeded on a town or village |
+| `end_in_villages` | bool | `1` | The final circle is seeded on a map location of an `end_village_types` type |
+| `end_village_types` | list of strings | `Capital`, `City`, `Village` | Map location **types** the final circle may be seeded on (with `end_in_villages`). `[]` = any type. If no usable location on the map has one of these types, the boot log warns and any location is used. Added in version 10: an older file gains the defaults at the next boot |
 | `end_avoid_type` | list of strings | `DeerStand`, `FeedShack`, `Marine` | Map location **types** never used as a final-circle seed (with `end_in_villages`) |
 | `end_avoid_city` | list of strings | `Camp_Shkolnik`, `Ruin_Voron`, `Settlement_Skalisty` | Map location **names** never used as a seed. ChernarusPlus names; harmless on other maps |
 | `restrict_final_zone` | bool | `0` | Keep the final circle inside `final_zone_polygon` |

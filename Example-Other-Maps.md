@@ -53,7 +53,7 @@ Three files in `mpmissions\<mission>\Vigrid-BattleRoyale\`. The lobby coordinate
 
 1. **Lobby position.** Boot the server once with the mission. Join, walk or fly with COT to a quiet, flat spot away from the towns, and read your position in COT (`x, y, z`). Copy `x` and `z` into `spawn_point`, keeping `y` at `0`. Restart and check that everyone spawns there.
 2. **Circle sizes.** `scale_sizes_to_world: 1` keeps the final circle as configured and scales the larger circles to the map's real size, so nothing else is needed. To size them by hand, aim for an opening radius of about `0.22 × world size` ([Zone settings](Zone-Settings#tuning-guide)).
-3. **Town types and names.** `poi_resolve_selftest: 50` makes the first boot log the towns it resolved, with their names. If it resolves nothing, the map uses other type names: set `poi_resolve_types` to `[]` (every type) to see them all, then narrow it down. Names to avoid go in `avoid_city_spawn` and `end_avoid_city`.
+3. **Town types and names.** `poi_resolve_selftest: 50` makes the first boot log the towns it resolved, with their names. If it resolves nothing, the map uses other type names: set `poi_resolve_types` to `[]` (every type) to see them all, then narrow it down, and set `end_village_types` in `zone_settings.json` to the same town types. Names to avoid go in `avoid_city_spawn` and `end_avoid_city`.
 4. **Check the circles.** `zone_selftest_runs: 200` makes the boot generate 200 throwaway circle chains and log how many failed and how far the final circle moves. A map with a lot of water or ice may need `zone_min_land_fraction` lowered, or a smaller opening circle. Set both self-tests back to `0` once you are happy.
 
 ### Map notes
